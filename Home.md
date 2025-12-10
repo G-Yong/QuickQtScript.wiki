@@ -7,7 +7,7 @@ Welcome to the QuickQtScript wiki!
 ## 1.1增加程序指针（程序实时运行位置）回调函数
 ### 1.1.1.修改`struct JSContext`
 在quickjs.c中的`490`行左右增加以下代码
-<img width="1026" height="704" alt="image" object-fit="cover" src="https://github.com/user-attachments/assets/9c169e89-e19e-4af2-91e9-2fc3ffbdb7e9" />
+<img width="1026" height="704" alt="image"  style="object-fit: cover;" src="https://github.com/user-attachments/assets/9c169e89-e19e-4af2-91e9-2fc3ffbdb7e9" />
 ```cpp
     // 添加的回调函数
     int (*operation_changed)(uint8_t op,
@@ -23,7 +23,7 @@ Welcome to the QuickQtScript wiki!
 ### 1.1.2.修改`JS_CallInternal`
 在quickjs.c中的`16357`行左右增加以下代码
 
-<img width="1356" height="896" alt="image" object-fit="contain" src="https://github.com/user-attachments/assets/0706f8ca-768b-4219-a095-b5503ba966e8" />
+<img width="1356" height="896" alt="image"  style="object-fit: cover;" src="https://github.com/user-attachments/assets/0706f8ca-768b-4219-a095-b5503ba966e8" />
 
 ```cpp
         // 添加的代码
