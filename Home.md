@@ -4,7 +4,7 @@ Welcome to the QuickQtScript wiki!
 由于QuickJS开放出来的接口不能满足实现QtScript的所有功能，我们必须对其进行一定程序的修改（增加代码）
 以下是对其修改的说明
 
-## 1.1增加程序指针（程序实时运行位置）回调函数
+## 1.1.增加程序实时运行位置回调函数
 ### 1.1.1.修改`struct JSContext`
 在quickjs.c中的`490`行左右增加以下代码
 ```cpp
