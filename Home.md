@@ -1,8 +1,9 @@
 Welcome to the QuickQtScript wiki!
 
 # 1.针对QuickJS源码的修改
-由于QuickJS开放出来的接口不能满足实现QtScript的所有功能，我们必须对其进行一定程度的修改（增加代码）
-以下是对其修改的说明
+由于QuickJS开放出来的接口不能满足实现QtScript的所有功能，我们必须对其进行一定程度的修改（增加代码）。
+目前主要是对[quickjs.c](https://github.com/G-Yong/QuickQtScript/blob/main/src/QScriptEngine/quickjs/quickjs.c)文件进行修改。
+以下是对其修改的简要说明，详情请直接查看源码。
 
 ## 1.1.增加程序实时运行位置回调函数
 ### 1.1.1.修改`struct JSContext`
