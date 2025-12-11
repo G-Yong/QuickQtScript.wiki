@@ -58,59 +58,59 @@ Welcome to the QuickQtScript wiki!
 在26466行到26508行的关键位置添加emit_source_loc(s);
 ```cpp
 if (s->token.val == '=') {
-                if (next_token(s))
-                    goto var_error;
-                if (tok == TOK_VAR) {
-                    /* Must make a reference for proper `with` semantics */
-                    int opcode, scope, label;
-                    JSAtom name1;
+    if (next_token(s))
+        goto var_error;
+    if (tok == TOK_VAR) {
+        /* Must make a reference for proper `with` semantics */
+        int opcode, scope, label;
+        JSAtom name1;
 
-                    /* record source location for the assignment so debugger
-                       can map this bytecode to the correct source line */
-                    emit_source_loc(s);
+        /* record source location for the assignment so debugger
+            can map this bytecode to the correct source line */
+        emit_source_loc(s);
 
-                    emit_op(s, OP_scope_get_var);
-                    emit_atom(s, name);
-                    emit_u16(s, fd->scope_level);
-                    if (get_lvalue(s, &opcode, &scope, &name1, &label, NULL, false, '=') < 0)
-                        goto var_error;
-                    if (js_parse_assign_expr2(s, parse_flags)) {
-                        JS_FreeAtom(ctx, name1);
-                        goto var_error;
-                    }
-                    set_object_name(s, name);
-                    put_lvalue(s, opcode, scope, name1, label,
-                               PUT_LVALUE_NOKEEP, false);
-                } else {
-                    if (js_parse_assign_expr2(s, parse_flags))
-                        goto var_error;
-                    set_object_name(s, name);
-                    /* mark source location for initializer */
-                    emit_source_loc(s);
-                    emit_op(s, (tok == TOK_CONST || tok == TOK_LET) ?
-                        OP_scope_put_var_init : OP_scope_put_var);
-                    emit_atom(s, name);
-                    emit_u16(s, fd->scope_level);
-                }
-            } else {
-                if (tok == TOK_CONST) {
-                    js_parse_error(s, "missing initializer for const variable");
-                    goto var_error;
-                }
-                if (tok == TOK_LET) {
-                    /* initialize lexical variable upon entering its scope */
-                    emit_source_loc(s);
-                    emit_op(s, OP_undefined);
-                    emit_op(s, OP_scope_put_var_init);
-                    emit_atom(s, name);
-                    emit_u16(s, fd->scope_level);
-                } else if (tok == TOK_VAR) {
-                    /* var declaration without initializer: emit OP_source_loc so
-                       debugger/op-changed can map this declaration to source
-                       even though no runtime bytecode would otherwise be
-                       generated for a plain 'var v;'. */
-                    emit_source_loc(s);
-                    emit_op(s, OP_nop);
-                }
-            }
+        emit_op(s, OP_scope_get_var);
+        emit_atom(s, name);
+        emit_u16(s, fd->scope_level);
+        if (get_lvalue(s, &opcode, &scope, &name1, &label, NULL, false, '=') < 0)
+            goto var_error;
+        if (js_parse_assign_expr2(s, parse_flags)) {
+            JS_FreeAtom(ctx, name1);
+            goto var_error;
+        }
+        set_object_name(s, name);
+        put_lvalue(s, opcode, scope, name1, label,
+                    PUT_LVALUE_NOKEEP, false);
+    } else {
+        if (js_parse_assign_expr2(s, parse_flags))
+            goto var_error;
+        set_object_name(s, name);
+        /* mark source location for initializer */
+        emit_source_loc(s);
+        emit_op(s, (tok == TOK_CONST || tok == TOK_LET) ?
+            OP_scope_put_var_init : OP_scope_put_var);
+        emit_atom(s, name);
+        emit_u16(s, fd->scope_level);
+    }
+    } else {
+    if (tok == TOK_CONST) {
+        js_parse_error(s, "missing initializer for const variable");
+        goto var_error;
+    }
+    if (tok == TOK_LET) {
+        /* initialize lexical variable upon entering its scope */
+        emit_source_loc(s);
+        emit_op(s, OP_undefined);
+        emit_op(s, OP_scope_put_var_init);
+        emit_atom(s, name);
+        emit_u16(s, fd->scope_level);
+    } else if (tok == TOK_VAR) {
+        /* var declaration without initializer: emit OP_source_loc so
+            debugger/op-changed can map this declaration to source
+            even though no runtime bytecode would otherwise be
+            generated for a plain 'var v;'. */
+        emit_source_loc(s);
+        emit_op(s, OP_nop);
+    }
+}
 ```
