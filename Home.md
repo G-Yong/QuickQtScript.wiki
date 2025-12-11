@@ -55,7 +55,7 @@ Welcome to the QuickQtScript wiki!
         }
 ```
 ### 1.1.3.修改`js_parse_var`
-在26466行到26508行的关键位置添加emit_source_loc(s);
+在26466行到26508行的关键位置添加emit_source_loc(s); Var的变量只声明不赋值的时候，令其初始化为undefined，这样就能保留调试信息；
 ```cpp
 if (s->token.val == '=') {
     if (next_token(s))
@@ -110,6 +110,7 @@ if (s->token.val == '=') {
             even though no runtime bytecode would otherwise be
             generated for a plain 'var v;'. */
         emit_source_loc(s);
+        emit_op(s, OP_undefined);
         emit_op(s, OP_nop);
     }
 }
