@@ -31,8 +31,11 @@ Welcome to the QuickQtScript wiki!
                 const char *filename = NULL;
                 const char *funcname = NULL;
 
-                uint32_t pc_index = (uint32_t)(pc - b->byte_code_buf - 1);
-                line_num = find_line_num(ctx, b, pc_index, &col_num);
+                uint32_t pc_index = (uint32_t)(pc - b->byte_code_buf);
+                // 尝试定位精确行号：优先使用 pc2line 表，其次向后查找最近的 OP_source_loc
+                if (b->pc2line_buf) {
+                    line_num = find_line_num(ctx, b, pc_index, &col_num);
+                }
                 filename = b->filename  ? JS_AtomToCString(ctx, b->filename) : NULL;
                 funcname = b->func_name ? JS_AtomToCString(ctx, b->func_name) : NULL;
 
